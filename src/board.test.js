@@ -44,3 +44,10 @@ test("La carga por responsable excluye el backlog y distingue puntos de historia
   ]);
   assert.deepEqual(workload([]), []);
 });
+
+test("Al terminar una historia conserva su sprint y suma al avance", () => {
+	const story = { owner: "Ada", points: 5, status: "doing", sprintId: "s1" };
+	const finished = moveTask(story, "done", "s1");
+	assert.equal(finished.sprintId, "s1");
+	assert.equal(workload([finished])[0].done, 5);
+});
